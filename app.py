@@ -103,7 +103,7 @@ st.markdown('<div class="cabecera"><h1>Comparador de fondos</h1>'
             '<p>Rentabilidad y riesgo de tus fondos, con datos en euros</p></div>', unsafe_allow_html=True)
 
 with st.sidebar:
-    st.header("Tus fondos")
+    st.header("Tus fondos 2")
     q = st.text_input("Añadir un fondo", placeholder="Nombre o ISIN, y pulsa Intro").strip()
     if q:
         try:
