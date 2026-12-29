@@ -103,7 +103,7 @@ st.markdown('<div class="cabecera"><h1>Comparador de fondos</h1>'
             '<p>Rentabilidad y riesgo de tus fondos, con datos en euros</p></div>', unsafe_allow_html=True)
 
 with st.sidebar:
-    st.header("Tus fondos 2")
+    st.header("Tus fondos")
     q = st.text_input("Añadir un fondo", placeholder="Nombre o ISIN, y pulsa Intro").strip()
     if q:
         try:
@@ -140,10 +140,12 @@ if not series:
 
 res = pd.DataFrame({n: metricas(s) for n, s in series.items()})
 res = res.reindex(dict.fromkeys(i for n in series for i in metricas(series[n]).index))
+st.caption(f"Último dato disponible: {max(x.index[-1] for x in series.values()):%d/%m/%Y}")
 tarjetas = "".join(
     f'<div class="fondo" style="border-top-color:{COLORES[i % 10]}"><b>{html.escape(n)}</b>'
     f'<strong>{num(res[n].get("Rentab. 5A anual. %"), " %")}</strong><small>anual a 5 años</small>'
-    f'<small>Volatilidad 3 años: {num(res[n].get("Volatilidad 3A %"), " %")}</small></div>'
+    f'<small>Volatilidad 3 años: {num(res[n].get("Volatilidad 3A %"), " %")}</small>'
+    f'<small>Actualizado: {series[n].index[-1]:%d/%m/%Y}</small></div>'
     for i, n in enumerate(series))
 st.markdown(f'<div class="fondos">{tarjetas}</div>', unsafe_allow_html=True)
 
